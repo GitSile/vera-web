@@ -62,8 +62,7 @@ dialog::backdrop{background:#0d1c24b3}dialog h2{margin:0 44px 8px 0;font-size:24
 dialog .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font-size:26px;cursor:pointer}
 dialog ol,dialog ul{padding-left:24px;margin:10px 0}dialog li{margin:8px 0}dialog li small,.leise{position:static;background:none;color:var(--leise);padding:0;font-size:14px;display:block}
 label{display:block;font-weight:600;margin-top:12px}input,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1.5px solid #7d8c98;border-radius:8px;background:var(--tafel);color:var(--ink);font:16px/1.4 inherit;font-family:inherit}
-.fehler{color:light-dark(#a3123a,#ff9db3);font-weight:600}.verlauf{list-style:none;padding:0}.verlauf li{border-top:1px solid #7d8c9866;padding-top:8px;overflow-wrap:anywhere}
-.verlauf b{display:block;font-size:14px;color:var(--leise)}
+.fehler{color:light-dark(#a3123a,#ff9db3);font-weight:600}
 @media(max-width:760px){header{gap:6px 10px}h1{flex:1;font-size:clamp(18px,5.7vw,30px);white-space:nowrap;align-self:center}header p{width:100%}#knoepfe{margin-left:0;width:100%;gap:6px}#knoepfe button{flex:1 1 auto;padding:6px 9px;font-size:14px}#knoepfe #i{flex:none}}
 </style></head><body>
 <header><h1>Veras Häuser-Analyse</h1><button id="um" role="switch" aria-checked="false" aria-label="Liste statt Karte anzeigen"><i></i>
@@ -89,21 +88,21 @@ label{display:block;font-weight:600;margin-top:12px}input,textarea{display:block
 <li><b>Zoomen:</b> Mit zwei Fingern auf der Karte oder mit + und −. Näher dran erscheinen kleine Fotos.</li>
 <li><b>Karte oder Liste:</b> Den Schalter neben dem Titel antippen oder schieben.</li>
 <li><b>Meine Anforderungen:</b> Zeigt, was das Haus erfüllen soll.</li>
-<li><b>Änderungswünsche:</b> Schreib auf, was anders sein soll. Silvan schaut es an, die Antwort steht danach am selben Ort.</li>
-<li><b>Neues Häuschen:</b> Link zu einem Inserat einfügen. Silvan sieht den Link und nimmt das Haus nach der Prüfung in die Karte auf.</li>
+<li><b>Änderungswünsche:</b> Schreib auf, was anders sein soll. WhatsApp öffnet sich mit der fertigen Nachricht an Silvan, du drückst nur noch auf Senden.</li>
+<li><b>Neues Häuschen:</b> Link zu einem Inserat einfügen und ebenfalls per WhatsApp an Silvan schicken.</li>
 <li><b>i:</b> Zeigt diese Hinweise wieder an.</li></ul><button class="haupt zu">Alles klar</button></dialog>
 <dialog id="dAnf"><button class="x" aria-label="Schliessen">×</button><h2>Meine Anforderungen</h2><ol id="anf"></ol><button class="haupt" id="anfWunsch">Etwas daran ändern</button></dialog>
-<dialog id="dWunsch"><button class="x" aria-label="Schliessen">×</button><h2>Änderungswünsche</h2><form data-art="wunsch"><label for="wText">Was soll anders sein?</label><textarea id="wText" rows="4" maxlength="2000" required placeholder="Zum Beispiel: Die Zufahrt ist mir wichtiger als der Preis."></textarea><button class="haupt">Abschicken</button><p class="fehler" role="status"></p></form><ul class="verlauf"></ul></dialog>
-<dialog id="dHaus"><button class="x" aria-label="Schliessen">×</button><h2>Neues Häuschen</h2><form data-art="haus"><label for="hLink">Link zum Inserat</label><input id="hLink" type="url" maxlength="500" pattern="https?://.+" placeholder="https://" required><label for="hText">Was gefällt dir daran? (freiwillig)</label><textarea id="hText" rows="3" maxlength="2000"></textarea><button class="haupt">Zum Prüfen geben</button><p class="fehler" role="status"></p></form><ul class="verlauf"></ul></dialog>
+<dialog id="dWunsch"><button class="x" aria-label="Schliessen">×</button><h2>Änderungswünsche</h2><form data-art="wunsch"><label for="wText">Was soll anders sein?</label><textarea id="wText" rows="4" maxlength="2000" required placeholder="Zum Beispiel: Die Zufahrt ist mir wichtiger als der Preis."></textarea><button class="haupt">In WhatsApp öffnen</button><p class="leise" role="status"></p></form></dialog>
+<dialog id="dHaus"><button class="x" aria-label="Schliessen">×</button><h2>Neues Häuschen</h2><form data-art="haus"><label for="hLink">Link zum Inserat</label><input id="hLink" type="url" maxlength="500" pattern="https?://.+" placeholder="https://" required><label for="hText">Was gefällt dir daran? (freiwillig)</label><textarea id="hText" rows="3" maxlength="2000"></textarea><button class="haupt">In WhatsApp öffnen</button><p class="leise" role="status"></p></form></dialog>
 <dialog id="dLink"><h2>Dieser Link ist nicht vollständig</h2><p id="linkText">Bitte öffne den ganzen Link, den du von Silvan bekommen hast.</p></dialog>
 <script>{
-const DATEN=null;let H=[];
+const DATEN=null;let H=[],WA='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=u=>/^https?:\/\//i.test(u)?esc(u):'#';
 const $=s=>document.querySelector(s),K=$('#karte'),W=$('#welt'),N=$('#nadeln'),info=$('#info');
 let k=1,x=0,y=0,min=.2,anim=0;const MAX=60;
 let P=[];
 const punkte=h=>`<ul class="pruef">${h.pruefen.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
-function fuelle(d){H=d.haeuser;$('#stand').textContent='Stand: '+d.stand;
+function fuelle(d){H=d.haeuser;WA=String(d.whatsapp||'').replace(/\D/g,'');$('#stand').textContent='Stand: '+d.stand;
   N.innerHTML=H.map((h,i)=>`<div class="nadel ${esc(h.f)}"><i></i><button data-i="${i}" aria-label="${esc(h.nr+' '+h.name)}"><img src="${esc(h.bild)}" alt=""><b>${esc(h.nr)}</b></button></div>`).join('');
   $('nav').innerHTML=H.map((h,i)=>[h.nr,`<button class="${esc(h.f)}" data-i="${i}"><b>${esc(h.nr)}</b>${esc(h.name)}</button>`]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
   $('#anf').innerHTML=d.anforderungen.map(a=>`<li>${esc(a.text)}<small>${esc(a.art)}</small></li>`).join('');
@@ -175,15 +174,12 @@ const hinweise=()=>{let da=false;try{da=localStorage.getItem('vera.hinweise');lo
 $('#i').onclick=()=>offen('#dHilfe');$('#kAnf').onclick=()=>offen('#dAnf');
 $('#anfWunsch').onclick=()=>{$('#dAnf').close();oeffne('wunsch')};
 $('#kWunsch').onclick=()=>oeffne('wunsch');$('#kHaus').onclick=()=>oeffne('haus');
-const D={wunsch:'#dWunsch',haus:'#dHaus'},ST={offen:'Notiert',erledigt:'Erledigt',silvan:'Liegt bei Silvan'};
-function oeffne(a){offen(D[a]);verlauf(a)}
-async function verlauf(a){if(DATEN)return;let data=[],error=false;try{data=(await rpc('vera_wuensche_lesen')).filter(w=>w.art===a)}catch(e){error=true}
-  $(D[a]+' .verlauf').innerHTML=error?'<li>Die bisherigen Einträge liessen sich nicht laden.</li>':data.map(w=>`<li><b>${new Date(w.erstellt).toLocaleDateString('de-CH')} · ${ST[w.status]||''}</b>${esc([w.link,w.text].filter(Boolean).join(' · '))}${w.antwort?`<p>${esc(w.antwort)}</p>`:''}</li>`).join('')}
-for(const f of document.querySelectorAll('form[data-art]'))f.addEventListener('submit',async e=>{e.preventDefault();const a=f.dataset.art,m=f.querySelector('.fehler'),b=f.querySelector('button');
-  if(DATEN){m.textContent='Das ist nur die Vorschau. Abschicken geht auf der Webseite.';return}
-  b.disabled=true;let error=false;try{await rpc('vera_senden',{art:a,text:(a==='haus'?$('#hText'):$('#wText')).value.trim(),link:a==='haus'?$('#hLink').value.trim():null})}catch(e){error=true}b.disabled=false;
-  if(error){m.textContent='Das hat nicht geklappt, bitte nochmals versuchen.';return}
-  m.textContent='Danke, ist gespeichert.';f.reset();verlauf(a)});
+const oeffne=a=>offen(a==='haus'?'#dHaus':'#dWunsch');
+for(const f of document.querySelectorAll('form[data-art]'))f.addEventListener('submit',e=>{e.preventDefault();const haus=f.dataset.art==='haus',v=s=>$(s).value.trim();
+  const text=haus?['Neues Häuschen für die Karte:',v('#hLink'),v('#hText')].filter(Boolean).join('\n'):'Änderungswunsch für die Häuser-Analyse:\n'+v('#wText');
+  const ziel='https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+  if(!window.open(ziel,'_blank'))location.href=ziel;
+  f.querySelector('[role=status]').textContent='WhatsApp ist geöffnet. Drück dort noch auf Senden.'});
 if(DATEN){fuelle(DATEN);hinweise()}
 else if(!key)offen('#dLink');
 else rpc('vera_lesen').then(d=>{if(d){fuelle(d);hinweise()}else{try{localStorage.removeItem('vera.link')}catch(e){}offen('#dLink')}})
