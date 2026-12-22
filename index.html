@@ -3,6 +3,7 @@
 <title>Veras Häuser-Analyse</title>
 <meta name="claude:search" content="Interaktive Schweizer Karte mit nummerierten Stecknadeln und kleinen Fotos von Häusern im Tessin. Mit zwei Fingern, Mausrad oder Tasten zoomen, eine Nadel antippen und Preis, Einschätzung und Link zum Inserat sehen. Hauskarte, Immobilienkarte.">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--see:light-dark(#bfe3ee,#0d1c24);--tafel:light-dark(#fff,#172a34);--ink:light-dark(#13242e,#eef5f8);--leise:light-dark(#4a5b66,#b3c3cc)}
@@ -88,14 +89,13 @@ label{display:block;font-weight:600;margin-top:12px}input,textarea{display:block
 <li><b>Zoomen:</b> Mit zwei Fingern auf der Karte oder mit + und −. Näher dran erscheinen kleine Fotos.</li>
 <li><b>Karte oder Liste:</b> Den Schalter neben dem Titel antippen oder schieben.</li>
 <li><b>Meine Anforderungen:</b> Zeigt, was das Haus erfüllen soll.</li>
-<li><b>Änderungswünsche:</b> Schreib auf, was anders sein soll. Bearbeitet wird es über Nacht, die Antwort steht danach am selben Ort.</li>
-<li><b>Neues Häuschen:</b> Link zu einem Inserat einfügen. Es wird über Nacht geprüft und kommt auf die Karte.</li>
+<li><b>Änderungswünsche:</b> Schreib auf, was anders sein soll. Silvan schaut es an, die Antwort steht danach am selben Ort.</li>
+<li><b>Neues Häuschen:</b> Link zu einem Inserat einfügen. Silvan sieht den Link und nimmt das Haus nach der Prüfung in die Karte auf.</li>
 <li><b>i:</b> Zeigt diese Hinweise wieder an.</li></ul><button class="haupt zu">Alles klar</button></dialog>
 <dialog id="dAnf"><button class="x" aria-label="Schliessen">×</button><h2>Meine Anforderungen</h2><ol id="anf"></ol><button class="haupt" id="anfWunsch">Etwas daran ändern</button></dialog>
 <dialog id="dWunsch"><button class="x" aria-label="Schliessen">×</button><h2>Änderungswünsche</h2><form data-art="wunsch"><label for="wText">Was soll anders sein?</label><textarea id="wText" rows="4" maxlength="2000" required placeholder="Zum Beispiel: Die Zufahrt ist mir wichtiger als der Preis."></textarea><button class="haupt">Abschicken</button><p class="fehler" role="status"></p></form><ul class="verlauf"></ul></dialog>
 <dialog id="dHaus"><button class="x" aria-label="Schliessen">×</button><h2>Neues Häuschen</h2><form data-art="haus"><label for="hLink">Link zum Inserat</label><input id="hLink" type="url" maxlength="500" pattern="https?://.+" placeholder="https://" required><label for="hText">Was gefällt dir daran? (freiwillig)</label><textarea id="hText" rows="3" maxlength="2000"></textarea><button class="haupt">Zum Prüfen geben</button><p class="fehler" role="status"></p></form><ul class="verlauf"></ul></dialog>
-<dialog id="dLogin"><h2>Willkommen</h2><p>Bitte melde dich an, dann siehst du die Häuser.</p><form><label for="lMail">E-Mail</label><input id="lMail" type="email" autocomplete="username" required><label for="lPass">Passwort</label><input id="lPass" type="password" autocomplete="current-password" required><button class="haupt">Anmelden</button><p class="fehler" role="status"></p></form></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<dialog id="dLink"><h2>Dieser Link ist nicht vollständig</h2><p id="linkText">Bitte öffne den ganzen Link, den du von Silvan bekommen hast.</p></dialog>
 <script>{
 const DATEN=null;let H=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=u=>/^https?:\/\//i.test(u)?esc(u):'#';
@@ -163,28 +163,29 @@ um.addEventListener('click',()=>{if(!geschoben)ansicht(!document.body.classList.
 $('#liste').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ansicht(false);requestAnimationFrame(()=>requestAnimationFrame(()=>zeige(+b.dataset.i,true)))}});
 try{if(localStorage.getItem('vera.liste'))ansicht(true)}catch(e){}
 // ---------- Knöpfe, Hinweise, Login und Wünsche
-let sb=null;const offen=id=>$(id).showModal();
+// Der Schlüssel steht im Link hinter #k= und wird nie mit der Seitenadresse an den Server geschickt
+const API='https://oaynsfjjyfdcfbvranek.supabase.co/rest/v1/rpc/',PK='sb_publishable_ktt96-JtVbl6f6pBe1UlCw_lDAFTPJ0';
+let key=(location.hash.match(/^#k=([0-9a-f]{32})$/)||[])[1]||'';
+try{if(key)localStorage.setItem('vera.link',key);else key=localStorage.getItem('vera.link')||''}catch(e){}
+async function rpc(f,p){const r=await fetch(API+f,{method:'POST',headers:{apikey:PK,'Content-Type':'application/json'},body:JSON.stringify({schluessel:key,...p})});if(!r.ok)throw Error(r.status);const t=await r.text();return t?JSON.parse(t):null}
+const offen=id=>$(id).showModal();
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('.x,.zu'))d.close()}));
-$('#dLogin').addEventListener('cancel',e=>e.preventDefault());
+$('#dLink').addEventListener('cancel',e=>e.preventDefault());
 const hinweise=()=>{let da=false;try{da=localStorage.getItem('vera.hinweise');localStorage.setItem('vera.hinweise','1')}catch(e){}if(!da)offen('#dHilfe')};
 $('#i').onclick=()=>offen('#dHilfe');$('#kAnf').onclick=()=>offen('#dAnf');
 $('#anfWunsch').onclick=()=>{$('#dAnf').close();oeffne('wunsch')};
 $('#kWunsch').onclick=()=>oeffne('wunsch');$('#kHaus').onclick=()=>oeffne('haus');
-const D={wunsch:'#dWunsch',haus:'#dHaus'},ST={offen:'Kommt in der nächsten Nacht dran',erledigt:'Erledigt',silvan:'Liegt bei Silvan'};
+const D={wunsch:'#dWunsch',haus:'#dHaus'},ST={offen:'Notiert',erledigt:'Erledigt',silvan:'Liegt bei Silvan'};
 function oeffne(a){offen(D[a]);verlauf(a)}
-async function verlauf(a){if(!sb)return;const{data,error}=await sb.from('vera_wuensche').select('text,link,status,antwort,erstellt').eq('art',a).order('erstellt',{ascending:false}).limit(20);
+async function verlauf(a){if(DATEN)return;let data=[],error=false;try{data=(await rpc('vera_wuensche_lesen')).filter(w=>w.art===a)}catch(e){error=true}
   $(D[a]+' .verlauf').innerHTML=error?'<li>Die bisherigen Einträge liessen sich nicht laden.</li>':data.map(w=>`<li><b>${new Date(w.erstellt).toLocaleDateString('de-CH')} · ${ST[w.status]||''}</b>${esc([w.link,w.text].filter(Boolean).join(' · '))}${w.antwort?`<p>${esc(w.antwort)}</p>`:''}</li>`).join('')}
 for(const f of document.querySelectorAll('form[data-art]'))f.addEventListener('submit',async e=>{e.preventDefault();const a=f.dataset.art,m=f.querySelector('.fehler'),b=f.querySelector('button');
-  if(!sb){m.textContent='Das ist nur die Vorschau. Abschicken geht auf der Webseite.';return}
-  b.disabled=true;const{error}=await sb.from('vera_wuensche').insert({art:a,text:(a==='haus'?$('#hText'):$('#wText')).value.trim(),link:a==='haus'?$('#hLink').value.trim():null});b.disabled=false;
+  if(DATEN){m.textContent='Das ist nur die Vorschau. Abschicken geht auf der Webseite.';return}
+  b.disabled=true;let error=false;try{await rpc('vera_senden',{art:a,text:(a==='haus'?$('#hText'):$('#wText')).value.trim(),link:a==='haus'?$('#hLink').value.trim():null})}catch(e){error=true}b.disabled=false;
   if(error){m.textContent='Das hat nicht geklappt, bitte nochmals versuchen.';return}
   m.textContent='Danke, ist gespeichert.';f.reset();verlauf(a)});
-async function lade(){const{data,error}=await sb.from('vera_seite').select('daten').eq('id',1).maybeSingle();
-  if(error||!data)return'Für dieses Login sind keine Häuser freigegeben.';fuelle(data.daten);if($('#dLogin').open)$('#dLogin').close();hinweise();return''}
-$('#dLogin form').addEventListener('submit',async e=>{e.preventDefault();const m=$('#dLogin .fehler');m.textContent='';
-  const{error}=await sb.auth.signInWithPassword({email:$('#lMail').value.trim(),password:$('#lPass').value});m.textContent=error?'E-Mail oder Passwort stimmt nicht.':await lade()});
 if(DATEN){fuelle(DATEN);hinweise()}
-else if(!window.supabase){offen('#dLogin');$('#dLogin .fehler').textContent='Die Seite konnte nicht ganz geladen werden. Bitte neu laden.'}
-else{sb=supabase.createClient('https://oaynsfjjyfdcfbvranek.supabase.co','sb_publishable_ktt96-JtVbl6f6pBe1UlCw_lDAFTPJ0',{auth:{storageKey:'vera-login'}});
-  sb.auth.getSession().then(async({data})=>{const f=data.session?await lade():'';if(!data.session||f){offen('#dLogin');$('#dLogin .fehler').textContent=f}})}
+else if(!key)offen('#dLink');
+else rpc('vera_lesen').then(d=>{if(d){fuelle(d);hinweise()}else{try{localStorage.removeItem('vera.link')}catch(e){}offen('#dLink')}})
+  .catch(()=>{$('#dLink h2').textContent='Keine Verbindung';$('#linkText').textContent='Die Häuser konnten nicht geladen werden. Bitte später nochmals versuchen.';offen('#dLink')});
 }</script></body></html>
