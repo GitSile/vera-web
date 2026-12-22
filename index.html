@@ -34,13 +34,21 @@ h1{font-size:clamp(24px,5vw,36px);line-height:1.1;margin:0}header p{margin:0;col
 #info h2{margin:0;font-size:21px}#info p{margin:4px 0}#info a{color:inherit;font-weight:600;display:inline-block;padding:8px 0 0}
 #info span{display:inline-block;background:var(--f);color:#fff;border-radius:6px;padding:1px 9px;font-weight:600}
 #info{max-height:calc(100% - 24px);overflow-y:auto}.pruef{margin:4px 0 0;padding-left:20px}.pruef li{margin:4px 0}#info summary{font-weight:600;padding:10px 0;cursor:pointer}#liste h3{margin:10px 0 0;font-size:16px}
+#pdf{position:absolute;left:12px;top:12px;min-height:46px;display:flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:6px 14px 6px 10px;background:var(--tafel);color:var(--ink);font:600 15px/1.2 inherit;font-family:inherit;text-align:left;box-shadow:0 1px 5px #0005;cursor:pointer}
+#pdf[hidden]{display:none}#karte #pdf svg{position:static;flex:none;width:26px;height:30px}
+#dMehr{width:min(860px,calc(100% - 24px));padding:0}#dMehr>img{display:block;width:100%;height:min(260px,28vh);object-fit:cover}#mehr{padding:16px 20px 20px;overflow-wrap:anywhere}
+#mehr h2{margin:0}#mehr h3{margin:24px 0 6px;font-size:20px;border-top:1px solid #7d8c9866;padding-top:14px}#mehr h4{margin:14px 0 4px;font-size:16px}#mehr a{color:inherit}
+#mehr .marke{display:inline-block;background:var(--f);color:#fff;border-radius:6px;padding:2px 11px;font-weight:700}#mehr .tab{overflow-x:auto}
+#mehr table{border-collapse:collapse;width:100%;font-size:15px}#mehr th,#mehr td{border:1px solid #7d8c9866;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:break-word}#mehr th{background:light-dark(#e8f1f5,#24404d)}#mehr td:first-child{font-weight:600}
+#dMehr .x{position:sticky;float:right;top:10px;right:10px;margin:10px 10px -54px 0;z-index:1;background:#13242ed9;color:#fff}
+.mehr{min-height:44px;border:0;border-radius:10px;padding:8px 14px;margin:8px 0 2px;background:#0f5f7a;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}
 #zu{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:#13242ed9;color:#fff;font-size:22px;cursor:pointer}
 nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:var(--tafel)}
 nav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:22px;padding:4px 14px 4px 6px;background:light-dark(#e8f1f5,#24404d);color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
 nav b{width:32px;height:32px;line-height:32px;border-radius:50%;background:var(--f);color:#fff;text-align:center}
 button:focus-visible,a:focus-visible{outline:3px solid #d6127e;outline-offset:2px}
 small{position:absolute;right:10px;bottom:6px;color:#13242e;background:#ffffffb3;padding:0 6px;border-radius:4px;font-size:13px}
-@media(max-width:600px){small{bottom:auto;top:6px;right:auto;left:8px}}
+@media(max-width:600px){small{bottom:auto;top:66px;right:auto;left:12px}}
 #um{position:relative;flex:none;align-self:center;width:112px;height:46px;border:0;border-radius:23px;padding:0;background:light-dark(#cfe3ea,#24404d);cursor:pointer;touch-action:pan-y;color:var(--ink)}
 #um i{position:absolute;left:4px;top:4px;width:52px;height:38px;border-radius:19px;background:#0f5f7a;transition:translate .2s}
 #um svg{position:absolute;top:11px;width:26px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -51,7 +59,7 @@ small{position:absolute;right:10px;bottom:6px;color:#13242e;background:#ffffffb3
 #liste>li{position:relative;background:var(--tafel);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 #liste img{width:100%;height:190px;object-fit:cover;display:block}#liste li>b{position:absolute;left:10px;top:10px;width:38px;height:38px;line-height:32px;border:3px solid #fff;border-radius:50%;background:var(--f);color:#fff;text-align:center;font-size:18px}
 #liste div{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}#liste h2{margin:0;font-size:21px}#liste p{margin:4px 0}#liste span{display:inline-block;background:var(--f);color:#fff;border-radius:6px;padding:1px 9px;font-weight:600}
-#liste footer{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#liste a,#liste button{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;color:inherit;font:600 16px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+#liste footer{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#liste a,#liste footer button{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;color:inherit;font:600 16px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#um i{transition:none}}
 #knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-self:center}
 #knoepfe button,.haupt{min-height:44px;border:0;border-radius:10px;padding:8px 14px;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer;background:light-dark(#e8f1f5,#24404d);color:var(--ink)}
@@ -78,6 +86,7 @@ label{display:block;font-weight:600;margin-top:12px}input,textarea{display:block
 <path d="M1038.5 762.1L1040.5 759.3L1049.6 757.5L1055.1 755.3L1055.5 753.2L1053.0 748.0L1053.6 746.3L1052.6 743.6L1055.5 739.1L1055.5 733.1L1057.0 732.8L1057.5 730.6L1059.5 728.8L1062.6 727.5L1067.3 731.0L1073.0 730.5L1076.4 729.1L1079.5 732.9L1083.2 735.0L1091.4 733.9L1092.9 732.1L1097.0 732.7L1098.7 734.5L1099.3 739.1L1100.8 739.9L1103.3 740.0L1109.3 737.4L1110.8 734.4L1115.9 731.5L1119.3 731.6L1121.0 730.3L1123.8 730.7L1125.5 729.9L1128.3 731.5L1128.9 734.0L1133.0 735.4L1134.6 735.1L1137.9 732.0L1142.4 734.7L1144.4 734.6L1147.0 732.3L1167.1 739.5L1178.5 734.6L1179.4 738.9L1184.0 739.1L1191.8 733.4L1197.3 732.3L1198.3 730.6L1207.9 726.7L1210.8 724.0L1212.8 721.6L1213.1 719.4L1209.0 713.9L1208.3 710.6L1209.0 708.4L1215.2 704.0L1222.5 706.5L1226.0 703.3L1226.9 698.4L1228.9 699.8L1231.1 706.6L1229.9 710.9L1231.0 715.5L1232.5 714.9L1235.3 715.4L1239.5 711.8L1244.1 710.0L1248.4 710.4L1252.5 714.8L1254.3 714.7L1256.9 716.9L1259.7 716.5L1259.5 719.9L1263.3 722.9L1263.8 726.0L1261.3 726.7L1260.5 730.8L1258.3 733.1L1255.8 740.7L1256.4 742.4L1254.4 746.9L1255.9 752.5L1255.5 754.8L1253.5 755.9L1253.7 757.6L1255.1 758.3L1256.2 763.3L1255.9 767.3L1258.5 772.3L1262.1 775.3L1263.4 780.3L1265.8 781.7L1266.5 783.5L1266.0 785.4L1269.0 787.5L1271.7 787.8L1276.8 785.4L1281.6 788.1L1281.5 790.7L1285.7 796.7L1284.6 803.4L1282.6 806.4L1283.6 813.0L1289.4 824.2L1289.1 825.3L1284.3 828.5L1286.8 831.6L1283.4 838.1L1286.9 847.2L1285.9 848.5L1286.6 852.3L1285.9 856.2L1284.3 861.0L1281.7 861.2L1276.8 864.4L1275.7 868.6L1277.0 870.8L1275.0 875.0L1278.7 879.2L1279.3 882.1L1273.8 891.2L1271.2 892.7L1271.2 894.2L1275.3 905.2L1278.8 908.2L1281.2 912.5L1280.7 925.4L1278.8 926.7L1280.2 929.0L1282.2 928.1L1285.4 939.0L1297.3 945.7L1303.4 953.6L1303.6 955.6L1305.3 958.2L1312.4 963.8L1315.1 964.4L1314.0 968.5L1305.2 973.8L1300.2 984.6L1296.5 984.8L1293.5 986.4L1291.6 989.5L1287.7 990.2L1280.8 994.7L1288.0 1012.5L1285.9 1017.3L1283.9 1019.0L1283.3 1025.8L1276.6 1028.0L1272.5 1027.1L1270.3 1029.1L1268.1 1029.1L1263.9 1032.7L1261.5 1032.9L1259.3 1034.6L1259.3 1038.5L1256.4 1041.9L1255.7 1046.3L1261.9 1053.6L1262.8 1062.9L1264.5 1067.0L1262.3 1067.5L1262.2 1069.4L1260.4 1070.5L1257.7 1070.4L1257.7 1073.2L1256.2 1074.9L1251.3 1074.8L1251.6 1079.3L1249.5 1080.2L1248.6 1079.3L1248.9 1080.8L1251.0 1082.9L1259.1 1086.2L1260.5 1092.9L1258.5 1095.9L1262.8 1099.7L1261.6 1104.8L1264.5 1104.5L1265.9 1105.8L1271.0 1105.1L1273.8 1108.2L1273.7 1109.1L1278.0 1108.7L1277.8 1111.3L1281.5 1113.3L1281.4 1114.6L1283.3 1113.3L1284.9 1114.1L1285.2 1121.1L1289.1 1119.3L1290.0 1120.2L1290.0 1122.4L1288.5 1123.0L1287.2 1125.4L1285.7 1125.3L1286.3 1127.2L1285.7 1129.3L1283.2 1131.3L1281.2 1135.0L1277.7 1135.2L1276.5 1136.2L1276.2 1139.4L1274.4 1142.5L1275.6 1147.2L1274.2 1147.9L1275.2 1148.5L1273.0 1150.1L1272.4 1151.8L1271.2 1151.9L1270.4 1154.5L1269.3 1155.1L1270.2 1158.3L1267.5 1164.6L1268.9 1165.5L1267.8 1166.8L1264.1 1166.3L1261.7 1168.6L1254.4 1165.9L1252.5 1166.5L1253.9 1159.0L1250.8 1158.8L1249.4 1157.0L1247.5 1158.6L1245.2 1158.1L1244.5 1160.2L1242.8 1160.7L1239.3 1158.4L1239.5 1156.9L1237.1 1155.4L1237.1 1154.4L1230.2 1155.8L1227.8 1157.1L1226.2 1160.4L1222.8 1160.0L1219.4 1162.2L1220.1 1155.4L1227.3 1144.4L1232.4 1140.8L1231.1 1138.9L1229.1 1140.7L1227.7 1139.0L1226.7 1130.1L1222.5 1124.4L1223.8 1121.4L1223.4 1118.7L1219.3 1111.7L1216.6 1111.8L1210.7 1104.1L1210.7 1100.5L1212.7 1095.4L1210.6 1088.1L1204.4 1089.5L1200.3 1087.3L1198.9 1084.5L1197.2 1084.2L1192.7 1080.4L1190.1 1077.7L1189.8 1075.4L1185.2 1071.7L1180.7 1072.2L1178.1 1070.2L1176.6 1070.8L1170.8 1069.7L1169.4 1069.8L1168.8 1071.7L1166.8 1071.4L1169.6 1060.4L1174.6 1052.3L1180.1 1050.2L1183.0 1046.2L1184.1 1040.8L1185.2 1041.4L1186.2 1039.5L1183.4 1037.9L1185.8 1035.1L1189.7 1036.7L1193.8 1029.0L1192.6 1020.9L1190.8 1020.9L1188.7 1018.5L1185.2 1016.9L1177.6 1008.7L1173.8 1006.5L1171.4 1010.3L1164.6 1010.7L1158.6 1007.0L1155.3 1006.6L1148.0 994.7L1140.9 1001.8L1136.9 1009.4L1129.8 1006.8L1125.5 1006.8L1122.8 1002.0L1119.2 1003.0L1114.1 1000.8L1109.9 994.7L1095.6 995.9L1094.6 989.5L1089.0 983.9L1087.7 983.8L1087.8 982.0L1090.6 979.9L1090.6 977.7L1092.0 977.5L1091.8 976.5L1085.7 975.9L1085.3 973.0L1084.2 972.3L1081.7 973.0L1079.9 971.5L1078.2 964.3L1075.7 960.2L1071.8 959.0L1071.6 955.6L1066.3 952.3L1062.9 940.5L1058.5 938.5L1055.9 939.6L1046.7 934.5L1037.8 932.8L1036.3 931.0L1035.3 925.7L1028.4 923.9L1026.9 922.6L1026.4 920.3L1028.7 918.0L1028.8 916.2L1031.8 914.7L1029.3 908.6L1023.8 902.1L1022.8 898.6L1020.3 894.9L1022.4 892.6L1025.4 891.4L1024.8 889.2L1025.8 887.9L1026.5 882.5L1030.6 881.5L1031.3 878.0L1033.2 877.3L1035.1 874.1L1034.2 872.4L1034.7 866.4L1033.4 862.9L1036.8 857.5L1035.4 854.2L1035.2 847.4L1032.9 843.6L1036.9 838.2L1033.6 833.1L1035.7 829.1L1031.0 822.5L1032.5 819.5L1031.2 815.8L1033.7 813.2L1034.5 810.2L1033.1 809.8L1032.9 806.6L1029.2 804.0L1029.3 802.3L1026.4 799.2L1023.7 799.8L1023.4 798.9L1021.5 799.2L1014.9 802.2L1011.4 802.2L1009.0 804.6L1006.4 804.7L1005.3 806.4L1002.0 806.1L1000.9 801.9L1002.3 800.6L1002.2 798.4L1005.0 797.0L1002.3 792.5L1005.6 787.9L1004.7 781.5L1008.4 782.8L1012.2 782.5L1013.5 781.4L1015.7 782.6L1020.4 780.0L1025.0 780.9L1028.3 773.6L1031.8 771.6L1036.6 764.6L1038.7 763.6L1038.5 762.1ZM1238.2 1078.9L1236.7 1084.2L1243.6 1085.9L1245.0 1080.4L1243.7 1077.7L1244.0 1073.5L1239.9 1073.0L1238.2 1078.9Z" fill="none" stroke="#a8551b" stroke-width="3" vector-effect="non-scaling-stroke"/></g></svg>
 <div id="nadeln"></div>
 <div id="tasten"><button id="plus" aria-label="Vergrössern">+</button><button id="minus" aria-label="Verkleinern">−</button><button id="tessin">Tessin</button><button id="schweiz">Schweiz</button></div>
+<button id="pdf"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M3 1h14l7 7v21H3z" fill="#fff" stroke="#c8102e" stroke-width="2" stroke-linejoin="round"/><path d="M17 1v7h7" fill="none" stroke="#c8102e" stroke-width="2" stroke-linejoin="round"/><rect y="13" width="26" height="11" rx="2" fill="#c8102e"/><text x="13" y="21.6" font-size="8.6" font-weight="700" font-family="Arial,sans-serif" fill="#fff" text-anchor="middle">PDF</text></svg><span>Gesamten Bericht<br> herunterladen</span></button>
 <small>Karte: © swisstopo</small>
 <section id="info" hidden aria-live="polite"></section>
 </main>
@@ -85,29 +94,37 @@ label{display:block;font-weight:600;margin-top:12px}input,textarea{display:block
 <ol id="liste" aria-label="Liste der Häuser"></ol>
 <dialog id="dHilfe"><button class="x" aria-label="Schliessen">×</button><h2>So funktioniert die Karte</h2><ul>
 <li><b>Nadeln:</b> Jede Nummer ist ein Haus, 1 ist zurzeit der Favorit. Antippen zeigt Foto, Preis und Einschätzung.</li>
+<li><b>Weitere Informationen:</b> Zeigt alles, was über das Haus bekannt ist.</li>
+<li><b>Gesamten Bericht herunterladen:</b> Oben links auf der Karte, alle Häuser in einem PDF.</li>
+<li><b>Anreise:</b> Zeiten ab Bahnhof Luzern. Auto ohne Stau, ÖV bis zur Haltestelle ohne Fussweg.</li>
 <li><b>Zoomen:</b> Mit zwei Fingern auf der Karte oder mit + und −. Näher dran erscheinen kleine Fotos.</li>
 <li><b>Karte oder Liste:</b> Den Schalter neben dem Titel antippen oder schieben.</li>
 <li><b>Meine Anforderungen:</b> Zeigt, was das Haus erfüllen soll.</li>
 <li><b>Änderungswünsche:</b> Schreib auf, was anders sein soll. WhatsApp öffnet sich mit der fertigen Nachricht. Dort Silvan auswählen und auf Senden drücken.</li>
 <li><b>Neues Häuschen:</b> Link zu einem Inserat einfügen und ebenfalls per WhatsApp an Silvan schicken.</li>
 <li><b>i:</b> Zeigt diese Hinweise wieder an.</li></ul><button class="haupt zu">Alles klar</button></dialog>
+<dialog id="dMehr"><button class="x" aria-label="Schliessen">×</button><img alt=""><div id="mehr"></div></dialog>
 <dialog id="dAnf"><button class="x" aria-label="Schliessen">×</button><h2>Meine Anforderungen</h2><ol id="anf"></ol><button class="haupt" id="anfWunsch">Etwas daran ändern</button></dialog>
 <dialog id="dWunsch"><button class="x" aria-label="Schliessen">×</button><h2>Änderungswünsche</h2><form data-art="wunsch"><label for="wText">Was soll anders sein?</label><textarea id="wText" rows="4" maxlength="2000" required placeholder="Zum Beispiel: Die Zufahrt ist mir wichtiger als der Preis."></textarea><button class="haupt">In WhatsApp öffnen</button><p class="leise" role="status"></p></form></dialog>
 <dialog id="dHaus"><button class="x" aria-label="Schliessen">×</button><h2>Neues Häuschen</h2><form data-art="haus"><label for="hLink">Link zum Inserat</label><input id="hLink" type="url" maxlength="500" pattern="https?://.+" placeholder="https://" required><label for="hText">Was gefällt dir daran? (freiwillig)</label><textarea id="hText" rows="3" maxlength="2000"></textarea><button class="haupt">In WhatsApp öffnen</button><p class="leise" role="status"></p></form></dialog>
 <dialog id="dLink"><h2>Dieser Link ist nicht vollständig</h2><p id="linkText">Bitte öffne den ganzen Link, den du von Silvan bekommen hast.</p></dialog>
 <script>{
-const DATEN=null;let H=[];
+const DATEN=null;let H=[],PDF=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=u=>/^https?:\/\//i.test(u)?esc(u):'#';
 const $=s=>document.querySelector(s),K=$('#karte'),W=$('#welt'),N=$('#nadeln'),info=$('#info');
 let k=1,x=0,y=0,min=.2,anim=0;const MAX=60;
 let P=[];
-const fakten=h=>(h.oev?`<p><strong>Bus und Bahn:</strong> ${esc(h.oev)}</p>`:'')+(h.gefahren?`<p><strong>Naturgefahren:</strong> ${esc(h.gefahren)}</p>`:'');
+const fakten=h=>(h.standort?`<p><strong>Standort:</strong> ${esc(h.standort)}</p>`:'')+[['Anreise Auto',h.auto],['Anreise ÖV',h.oev],['Fussweg zur nächsten ÖV-Haltestelle',h.fussweg]].map(([a,b])=>b?`<p><strong>${a}:</strong> ${esc(b)}</p>`:'').join('')+(h.gefahren?`<p><strong>Naturgefahren:</strong> ${esc(h.gefahren)}</p>`:'');
 const punkte=h=>`<ul class="pruef">${h.pruefen.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
-function fuelle(d){H=d.haeuser;$('#stand').textContent='Stand: '+d.stand;
+function zeigeMehr(i){const h=H[i],d=$('#dMehr');d.className=h.f;d.querySelector('img').src=h.bild;d.querySelector('img').alt='Foto '+h.name;
+  $('#mehr').innerHTML=`<h2>${esc(h.nr)}. ${esc(h.name)}</h2><p>CHF ${esc(h.preis)} · ${esc(h.flaeche)}</p><p><span class="marke">${esc(h.hinweis)}</span></p><p>${esc(h.text)}</p>${fakten(h)}${h.mehr}`;d.showModal();d.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('.mehr');if(b)zeigeMehr(+b.dataset.m)});
+$('#pdf').onclick=()=>{if(!PDF)return;const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(PDF.daten),c=>c.charCodeAt(0))],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=PDF.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+function fuelle(d){H=d.haeuser;PDF=d.pdf||null;$('#pdf').hidden=!PDF;$('#stand').textContent='Stand: '+d.stand;
   N.innerHTML=H.map((h,i)=>`<div class="nadel ${esc(h.f)}"><i></i><button data-i="${i}" aria-label="${esc(h.nr+' '+h.name)}"><img src="${esc(h.bild)}" alt=""><b>${esc(h.nr)}</b></button></div>`).join('');
   $('nav').innerHTML=H.map((h,i)=>[h.nr,`<button class="${esc(h.f)}" data-i="${i}"><b>${esc(h.nr)}</b>${esc(h.name)}</button>`]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
   $('#anf').innerHTML=d.anforderungen.map(a=>`<li>${esc(a.text)}<small>${esc(a.art)}</small></li>`).join('');
-  $('#liste').innerHTML=H.map((h,i)=>[h.nr,`<li class="${esc(h.f)}"><img src="${esc(h.bild)}" alt="Foto ${esc(h.name)}"><b>${esc(h.nr)}</b><div><h2>${esc(h.name)}</h2><p>CHF ${esc(h.preis)} · ${esc(h.flaeche)}</p><p><span>${esc(h.hinweis)}</span></p><p>${esc(h.text)}</p>${fakten(h)}${h.pruefen?.length?`<h3>Zu prüfen</h3>${punkte(h)}`:''}<footer><button data-i="${i}">Auf der Karte zeigen</button><a href="${url(h.link)}" target="_blank" rel="noopener">Inserat öffnen</a></footer></div></li>`]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
+  $('#liste').innerHTML=H.map((h,i)=>[h.nr,`<li class="${esc(h.f)}"><img src="${esc(h.bild)}" alt="Foto ${esc(h.name)}"><b>${esc(h.nr)}</b><div><h2>${esc(h.name)}</h2><p>CHF ${esc(h.preis)} · ${esc(h.flaeche)}</p><p><span>${esc(h.hinweis)}</span></p><p>${esc(h.text)}</p>${fakten(h)}<button class="mehr" data-m="${i}">Weitere Informationen</button>${h.pruefen?.length?`<h3>Zu prüfen</h3>${punkte(h)}`:''}<footer><button data-i="${i}">Auf der Karte zeigen</button><a href="${url(h.link)}" target="_blank" rel="noopener">Inserat öffnen</a></footer></div></li>`]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
   P=[...N.children];zeichne()}
 function zeichne(){
   const w=K.clientWidth,h=K.clientHeight;
@@ -130,13 +147,13 @@ function schweiz(sofort){min=passt()*.8;if(sofort){k=passt();x=(K.clientWidth-18
 const tessin=()=>flug(Math.min((K.clientWidth-170)/300,(K.clientHeight-90)/500),1182,945,-38);
 function zeige(i,fliegen){const h=H[i];P.forEach((p,j)=>p.classList.toggle('an',j===i));
   info.className=h.f;info.hidden=false;
-  info.innerHTML=`<img src="${esc(h.bild)}" alt="Foto ${esc(h.name)}"><button id="zu" aria-label="Schliessen">×</button><div><h2>${esc(h.nr)}. ${esc(h.name)}</h2><p>CHF ${esc(h.preis)} · ${esc(h.flaeche)}</p><p><span>${esc(h.hinweis)}</span></p><p>${esc(h.text)}</p>${fakten(h)}${h.pruefen?.length?`<details><summary>Zu prüfen (${h.pruefen.length})</summary>${punkte(h)}</details>`:''}<a href="${url(h.link)}" target="_blank" rel="noopener">Inserat öffnen</a></div>`;
+  info.innerHTML=`<img src="${esc(h.bild)}" alt="Foto ${esc(h.name)}"><button id="zu" aria-label="Schliessen">×</button><div><h2>${esc(h.nr)}. ${esc(h.name)}</h2><p>CHF ${esc(h.preis)} · ${esc(h.flaeche)}</p><p><span>${esc(h.hinweis)}</span></p><p>${esc(h.text)}</p><button class="mehr" data-m="${i}">Weitere Informationen</button>${fakten(h)}${h.pruefen?.length?`<details><summary>Zu prüfen (${h.pruefen.length})</summary>${punkte(h)}</details>`:''}<a href="${url(h.link)}" target="_blank" rel="noopener">Inserat öffnen</a></div>`;
   $('#zu').onclick=zu;
   if(fliegen){const schmal=K.clientWidth<760;flug(Math.max(k,6),h.x,h.y,schmal?0:150,schmal?-info.offsetHeight/2:0)}}
 function zu(){info.hidden=true;P.forEach(p=>p.classList.remove('an'))}
 const F=new Map();let weg=0;
 const ort=e=>{const r=K.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-const bedien=e=>e.target.closest('#info,#tasten');
+const bedien=e=>e.target.closest('#info,#tasten,#pdf');
 K.addEventListener('pointerdown',e=>{if(bedien(e))return;cancelAnimationFrame(anim);if(!F.size)weg=0;F.set(e.pointerId,ort(e))});
 addEventListener('pointermove',e=>{const a=F.get(e.pointerId);if(!a)return;const b=ort(e);
   if(F.size===1){x+=b[0]-a[0];y+=b[1]-a[1];weg+=Math.hypot(b[0]-a[0],b[1]-a[1]);F.set(e.pointerId,b);if(weg>4)zeichne();return}
@@ -160,7 +177,7 @@ um.addEventListener('pointerdown',e=>{ux=e.clientX;geschoben=false;um.setPointer
 um.addEventListener('pointermove',e=>{if(ux===null)return;const d=e.clientX-ux;if(Math.abs(d)>18){geschoben=true;ansicht(d>0)}});
 for(const t of['pointerup','pointercancel'])um.addEventListener(t,()=>ux=null);
 um.addEventListener('click',()=>{if(!geschoben)ansicht(!document.body.classList.contains('liste'));geschoben=false});
-$('#liste').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ansicht(false);requestAnimationFrame(()=>requestAnimationFrame(()=>zeige(+b.dataset.i,true)))}});
+$('#liste').addEventListener('click',e=>{const b=e.target.closest('footer button');if(b){ansicht(false);requestAnimationFrame(()=>requestAnimationFrame(()=>zeige(+b.dataset.i,true)))}});
 try{if(localStorage.getItem('vera.liste'))ansicht(true)}catch(e){}
 // ---------- Knöpfe, Hinweise, Login und Wünsche
 // Der Schlüssel steht im Link hinter #k= und wird nie mit der Seitenadresse an den Server geschickt
