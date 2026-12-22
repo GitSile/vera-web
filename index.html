@@ -88,7 +88,7 @@ label{display:block;font-weight:600;margin-top:12px}input,textarea{display:block
 <li><b>Zoomen:</b> Mit zwei Fingern auf der Karte oder mit + und −. Näher dran erscheinen kleine Fotos.</li>
 <li><b>Karte oder Liste:</b> Den Schalter neben dem Titel antippen oder schieben.</li>
 <li><b>Meine Anforderungen:</b> Zeigt, was das Haus erfüllen soll.</li>
-<li><b>Änderungswünsche:</b> Schreib auf, was anders sein soll. WhatsApp öffnet sich mit der fertigen Nachricht an Silvan, du drückst nur noch auf Senden.</li>
+<li><b>Änderungswünsche:</b> Schreib auf, was anders sein soll. WhatsApp öffnet sich mit der fertigen Nachricht. Dort Silvan auswählen und auf Senden drücken.</li>
 <li><b>Neues Häuschen:</b> Link zu einem Inserat einfügen und ebenfalls per WhatsApp an Silvan schicken.</li>
 <li><b>i:</b> Zeigt diese Hinweise wieder an.</li></ul><button class="haupt zu">Alles klar</button></dialog>
 <dialog id="dAnf"><button class="x" aria-label="Schliessen">×</button><h2>Meine Anforderungen</h2><ol id="anf"></ol><button class="haupt" id="anfWunsch">Etwas daran ändern</button></dialog>
@@ -96,14 +96,14 @@ label{display:block;font-weight:600;margin-top:12px}input,textarea{display:block
 <dialog id="dHaus"><button class="x" aria-label="Schliessen">×</button><h2>Neues Häuschen</h2><form data-art="haus"><label for="hLink">Link zum Inserat</label><input id="hLink" type="url" maxlength="500" pattern="https?://.+" placeholder="https://" required><label for="hText">Was gefällt dir daran? (freiwillig)</label><textarea id="hText" rows="3" maxlength="2000"></textarea><button class="haupt">In WhatsApp öffnen</button><p class="leise" role="status"></p></form></dialog>
 <dialog id="dLink"><h2>Dieser Link ist nicht vollständig</h2><p id="linkText">Bitte öffne den ganzen Link, den du von Silvan bekommen hast.</p></dialog>
 <script>{
-const DATEN=null;let H=[],WA='';
+const DATEN=null;let H=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=u=>/^https?:\/\//i.test(u)?esc(u):'#';
 const $=s=>document.querySelector(s),K=$('#karte'),W=$('#welt'),N=$('#nadeln'),info=$('#info');
 let k=1,x=0,y=0,min=.2,anim=0;const MAX=60;
 let P=[];
 const fakten=h=>(h.oev?`<p><strong>Bus und Bahn:</strong> ${esc(h.oev)}</p>`:'')+(h.gefahren?`<p><strong>Naturgefahren:</strong> ${esc(h.gefahren)}</p>`:'');
 const punkte=h=>`<ul class="pruef">${h.pruefen.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
-function fuelle(d){H=d.haeuser;WA=String(d.whatsapp||'').replace(/\D/g,'');$('#stand').textContent='Stand: '+d.stand;
+function fuelle(d){H=d.haeuser;$('#stand').textContent='Stand: '+d.stand;
   N.innerHTML=H.map((h,i)=>`<div class="nadel ${esc(h.f)}"><i></i><button data-i="${i}" aria-label="${esc(h.nr+' '+h.name)}"><img src="${esc(h.bild)}" alt=""><b>${esc(h.nr)}</b></button></div>`).join('');
   $('nav').innerHTML=H.map((h,i)=>[h.nr,`<button class="${esc(h.f)}" data-i="${i}"><b>${esc(h.nr)}</b>${esc(h.name)}</button>`]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
   $('#anf').innerHTML=d.anforderungen.map(a=>`<li>${esc(a.text)}<small>${esc(a.art)}</small></li>`).join('');
@@ -178,9 +178,9 @@ $('#kWunsch').onclick=()=>oeffne('wunsch');$('#kHaus').onclick=()=>oeffne('haus'
 const oeffne=a=>offen(a==='haus'?'#dHaus':'#dWunsch');
 for(const f of document.querySelectorAll('form[data-art]'))f.addEventListener('submit',e=>{e.preventDefault();const haus=f.dataset.art==='haus',v=s=>$(s).value.trim();
   const text=haus?['Neues Häuschen für die Karte:',v('#hLink'),v('#hText')].filter(Boolean).join('\n'):'Änderungswunsch für die Häuser-Analyse:\n'+v('#wText');
-  const ziel='https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+  const ziel='https://wa.me/?text='+encodeURIComponent(text);
   if(!window.open(ziel,'_blank'))location.href=ziel;
-  f.querySelector('[role=status]').textContent='WhatsApp ist geöffnet. Drück dort noch auf Senden.'});
+  f.querySelector('[role=status]').textContent='WhatsApp ist geöffnet. Wähl dort Silvan aus und drück auf Senden.'});
 if(DATEN){fuelle(DATEN);hinweise()}
 else if(!key)offen('#dLink');
 else rpc('vera_lesen').then(d=>{if(d){fuelle(d);hinweise()}else{try{localStorage.removeItem('vera.link')}catch(e){}offen('#dLink')}})
